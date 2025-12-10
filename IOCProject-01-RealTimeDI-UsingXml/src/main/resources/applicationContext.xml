@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <!-- bean definitions here -->
+<!--Setter Injection to get DataSource Object -->
+<bean id="mysqlDAO" class="org.springframework.jdbc.datasource.DriverManagerDataSource" scope="singleton">
+    <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
+    <property name="url" value="jdbc:mysql://localhost:3306/ineuron"/>
+    <property name="username" value="shankar"/>
+    <property name="password" value="Sh9560@@##"/>
+</bean>
+
+<!--Constructor Injection  inside the DAO Layer-->
+    <bean id="customerDao" class="com.demo.dao.CustomerMySQLDAOImpl" scope="singleton">
+
+        <constructor-arg name="dataSource" ref="mysqlDAO"/>
+    </bean>
+
+<!--Constructor Injection inside a service layer-->
+
+    <bean id="customerService" class="com.demo.service.CustomerMngmntServiceImpl" scope="singleton">
+
+        <constructor-arg name="dao" ref="customerDao"/>
+    </bean>
+
+    <!--Constructor Injection inside a Controller layer-->
+
+    <bean id="customerController" class="com.demo.controller.MainController" scope="singleton">
+
+        <constructor-arg name="service" ref="customerService"/>
+    </bean>
+
+</beans>

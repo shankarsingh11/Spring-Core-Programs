@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+  <bean id="std1" class="com.demo.comp.Student">
+      <constructor-arg type="java.lang.Integer" value="18"/>
+      <constructor-arg type="java.lang.String" value="MI"/>
+      <constructor-arg type="java.lang.String" value="kohli"/>
+      <constructor-arg type="java.lang.Float" value="51.1f"/>
+  </bean>
+
+    <bean id="std2" class="com.demo.comp.Student">
+        <constructor-arg index="2" value="MI"/>
+        <constructor-arg index="1" value="shankar"/>
+        <constructor-arg index="0" value="10"/>
+        <constructor-arg index="3" value="55.1f"/>
+    </bean>
+
+    <bean id="std3" class="com.demo.comp.Student">
+        <constructor-arg name="sno" value="14"/>
+        <constructor-arg name="sname" value="dhoni"/>
+        <constructor-arg name="saddrs" value="jh"/>
+        <constructor-arg name="avg" value="53.1f"/>
+    </bean>
+
+    <bean id="std4" class="com.demo.comp.Student">
+        <constructor-arg name="sname" type="java.lang.String"  index="1" value="sachin"/>
+        <constructor-arg name="sno" type="java.lang.Integer" index="0" value="15"/>
+        <constructor-arg name="avg"  type="java.lang.Float" index="3" value="32.5f"/>
+        <constructor-arg name="saddrs" type="java.lang.String" index="2" value="MP"/>
+    </bean>
+
+
+</beans>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans>
+    <!-- Configuring the  Dependent component -->
+    <bean id="engine" class="com.example.Engine">
+    </bean>
+
+   <!-- Configuring the Target component -->
+    <bean id="car" class="com.example.Car">
+        <property name="brand" value="Tesla Model S" />
+        <property name="engine" ref="engine" />
+    </bean>
+
+</beans>

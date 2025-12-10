@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+    <bean class="com.demo.comp.Student">
+            <property name="sno" value="10"/>
+            <property name="sname" value="sachin"/>
+            <property name="sage" value="24"/>
+            <property name="saddress" value="dehli"/>
+    </bean>
+
+    <bean class="com.demo.comp.Student">
+        <property name="sno" value="12"/>
+        <property name="sname" value="dhoni"/>
+        <property name="sage" value="45"/>
+        <property name="saddress" value="MI"/>
+    </bean>
+
+</beans>

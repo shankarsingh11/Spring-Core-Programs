@@ -1,0 +1,23 @@
+package com.demo.test;
+
+
+public class SetterInjection {
+
+	public static void main(String[] args) {
+
+		// Activating Container
+		
+		
+		// Getting the bean from container
+		
+		
+		// Using the bean
+		
+		
+		// Close the container
+		
+		
+		
+	}
+
+}

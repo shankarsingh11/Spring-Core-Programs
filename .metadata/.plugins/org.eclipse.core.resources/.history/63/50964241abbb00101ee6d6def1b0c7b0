@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       
+    <!-- Bean Definitions -->
+
+    <!-- Engine Bean -->
+    <bean id="engine" class="com.example.Engine">
+        <property name="type" value="V8 Engine" />
+    </bean>
+
+    <!-- Car Bean (depends on Engine) -->
+    <bean id="car" class="com.example.Car">
+        <property name="brand" value="Tesla Model S" />
+        <property name="engine" ref="engine" />
+    </bean>
+
+</beans>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+    <bean id="fflight" class="com.demo.comp.FirstFlight"/>
+    <bean id="dtdc" class="com.demo.comp.DTDC"/>
+    <bean id="bdart" class="com.demo.comp.BlueDart"/>
+
+  <bean id="fpkt" class="com.demo.comp.FlipKart">
+      <property name="discount" value="20.4f"/>
+      <property name="courier" ref="bdart"/>
+
+  </bean>
+
+</beans>

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <!--bean definitions here-->
+    <bean id="sysDate"  class="java.time.LocalDate" factory-method="now"/>
+    <bean id="date" class="java.time.LocalDate" factory-method="of">
+        <constructor-arg name="year" value="2025"/>
+        <constructor-arg name="month" value="11"/>
+        <constructor-arg name="day" value="11"/>
+    </bean>
+   <bean id="marks" class="com.demo.comp.MarksInfo">
+       <property name="marksInfo">
+           <array>
+               <value>100</value>
+               <value>75</value>
+               <value>90</value>
+               <value>95</value>
+               <value>85</value>
+           </array>
+       </property>
+   </bean>
+    <bean id="clg" class="com.demo.comp.College">
+        <property name="studentName">
+            <list>
+                <value>shankar</value>
+                <value>vishnu</value>
+                <value>deepak</value>
+                <value>rohan</value>
+            </list>
+        </property>
+        <property name="localDate">
+            <list>
+               <ref bean="sysDate"/>
+                <ref bean="date"/>
+            </list>
+        </property>
+    </bean>
+    <bean id="contact" class="com.demo.comp.ContactInfo">
+        <property name="phoneNumber">
+            <set value-type="java.lang.Long">
+                <value>9999999999</value>
+                <value>8888888888</value>
+                <value>777777777</value>
+                <value>6666666666</value>
+            </set>
+        </property>
+        <property name="localDates">
+            <set>
+            <ref bean="sysDate"/>
+            <ref bean="date"/>
+            </set>
+        </property>
+    </bean>
+    <bean id="university" class="com.demo.comp.UniversityInfo">
+        <property name="facultyDetails">
+            <map key-type="java.lang.Integer" value-type="java.lang.String">
+               <entry>
+                   <key>
+                       <value>10</value>
+                   </key>
+                   <value>Sachin</value>
+               </entry>
+                <entry key="7" value="rohit"/>
+                <entry key="18" value="mohit"/>
+            </map>
+        </property>
+        <property name="localDate">
+            <map key-type="java.lang.String" value-type="java.time.LocalDate">
+                <entry>
+                    <key>
+                        <value>toDay</value>
+                    </key>
+                    <ref bean="sysDate"/>
+                </entry>
+                <entry key="date" value-ref="date"/>
+            </map>
+        </property>
+
+        <property name="iplInfo">
+            <props>
+                <prop key="RCB">Rohit</prop>
+                <prop key="MI">Dhoni</prop>
+                <prop key="CSK">Kohli</prop>
+                <prop key="LSG">Sachin</prop>
+            </props>
+        </property>
+    </bean>
+</beans>

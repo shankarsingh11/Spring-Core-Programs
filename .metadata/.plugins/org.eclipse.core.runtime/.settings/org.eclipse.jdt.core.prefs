@@ -1,0 +1,7 @@
+eclipse.preferences.version=1
+org.eclipse.jdt.core.codeComplete.visibilityCheck=enabled
+org.eclipse.jdt.core.compiler.codegen.targetPlatform=21
+org.eclipse.jdt.core.compiler.compliance=21
+org.eclipse.jdt.core.compiler.release=enabled
+org.eclipse.jdt.core.compiler.source=21
+org.eclipse.jdt.core.userLibrary.springlib=<?xml version\="1.0" encoding\="UTF-8"?>\r\n<userlibrary systemlibrary\="false" version\="2">\r\n\t<archive path\="D\:/jars/spring-framework-6.2.10/spring-aop-6.1.4.jar"/>\r\n\t<archive path\="D\:/jars/spring-framework-6.2.10/spring-beans-6.1.4.jar"/>\r\n\t<archive path\="D\:/jars/spring-framework-6.2.10/spring-context-6.1.4.jar"/>\r\n\t<archive path\="D\:/jars/spring-framework-6.2.10/spring-context-6.2.10.jar"/>\r\n\t<archive path\="D\:/jars/spring-framework-6.2.10/spring-core-6.1.4.jar"/>\r\n\t<archive path\="D\:/jars/spring-framework-6.2.10/spring-expression-6.1.4.jar"/>\r\n\t<archive path\="D\:/jars/spring-framework-6.2.10/spring-jcl-6.1.4.jar"/>\r\n\t<archive path\="D\:/jars/spring-framework-6.2.10/spring-jdbc-6.1.4.jar"/>\r\n\t<archive path\="D\:/jars/spring-framework-6.2.10/spring-tx-6.1.4.jar"/>\r\n\t<archive path\="D\:/jars/spring-framework-6.2.10/spring-web-6.1.4.jar"/>\r\n\t<archive path\="D\:/jars/spring-framework-6.2.10/spring-webmvc-6.1.4.jar"/>\r\n</userlibrary>\r\n

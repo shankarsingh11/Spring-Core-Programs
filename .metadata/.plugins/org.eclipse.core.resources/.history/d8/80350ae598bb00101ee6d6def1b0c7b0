@@ -1,0 +1,29 @@
+package com.demo.test;
+
+import java.util.Date;
+
+import com.demo.comp.WishMessageGenerator;
+
+public class MainTest {
+
+	public static void main(String[] args) {
+
+		WishMessageGenerator generator = new WishMessageGenerator();
+		System.out.println("Target Objct :: " + generator);
+
+		System.out.println();
+
+		Date date = new Date();
+		System.out.println("Dependent Object :: " + date);
+		System.out.println();
+
+		generator.setDate(date);
+		System.out.println("Target Object after setter injection :: " + generator);
+		System.out.println();
+
+		String greeting = generator.generateMessage("sachin");
+		System.out.println(greeting);
+
+	}
+
+}

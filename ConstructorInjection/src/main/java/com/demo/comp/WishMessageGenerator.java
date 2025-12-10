@@ -1,0 +1,37 @@
+package com.demo.comp;
+
+import java.time.LocalTime;
+
+public class WishMessageGenerator {
+
+      private LocalTime time;
+
+      static {
+          System.out.println("WishMessageGenerator.class is loaded...");
+
+      }
+
+      public WishMessageGenerator(LocalTime time){
+          this.time = time;
+          System.out.println("WishMessageGenerator :: One Param Constructor ");
+      }
+
+      public String generateMessage(String username)
+      {
+          int hours = time.getHour();
+
+          if (hours<12)
+          {
+              return "Good Morning :: " + username;
+          } else if (hours<16) {
+              return "Good Aftrnoon :: " + username;
+          } else if (hours<20) {
+              return "Good Evening :: "+ username;
+          }else {
+              return "Good Night :: " + username;
+          }
+
+
+      }
+
+}

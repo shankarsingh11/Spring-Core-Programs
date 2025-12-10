@@ -1,0 +1,32 @@
+package com.demo.comp;
+
+import java.util.Date;
+
+// Target class 
+public class WishMessageGenerator {
+
+	// Dependent class
+	private Date date;
+
+	static {
+		System.out.println("WishMessageGeneretor.class is loaded...");
+	}
+
+	public WishMessageGenerator() {
+		System.out.println("WishMessageGenerator object is ceated..");
+	}
+
+   //Setter Injection	
+	public void setDate(Date date) {
+		this.date = date;
+		System.out.println("Setter method is called to perform setter injection..");
+	}
+	
+	// Business logic
+	public String generateMessage(String username) {
+		
+		
+		
+	}
+
+}

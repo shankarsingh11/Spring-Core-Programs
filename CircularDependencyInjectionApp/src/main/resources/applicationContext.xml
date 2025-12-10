@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+<!--Cyclic Dependency is possible in Setter Injection -->
+<!--
+<bean id="a1" class="com.demo.comp.A">
+    <property name="b" ref="b1"></property>
+</bean>
+    <bean id="b1" class="com.demo.comp.B">
+
+        <property name="a" ref="a1"></property>
+
+    </bean>
+
+  -->
+
+    <!--Cyclic Dependency is not possible in Constructor Injection -->
+    <!--
+    <bean id="a1" class="com.demo.comp.A">
+
+        <constructor-arg name="b" ref="b1"/>
+
+    </bean>
+
+    <bean id="b1" class="com.demo.comp.B">
+
+       <constructor-arg name="a" ref="a1"/>
+
+    </bean>
+ -->
+
+    <!--Cyclic Dependency is  possible in Constructor and Setter Injection -->
+
+    <bean id="a1" class="com.demo.comp.A">
+
+      <property name="b" ref="b1"/>
+
+    </bean>
+
+    <bean id="b1" class="com.demo.comp.B">
+
+        <constructor-arg name="a" ref="a1"/>
+
+    </bean>
+
+
+</beans>

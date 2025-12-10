@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <!--bean definitions here-->
+    <bean id="pinfo" class="com.demo.comp.PersonInfo">
+        <constructor-arg name="pid" value="10"/>
+        <constructor-arg name="pname" value="sachin"/>
+        <constructor-arg name="paddress" value="MI"/>
+        <constructor-arg name="dob"><null/></constructor-arg>
+        <constructor-arg name="dom"><null/></constructor-arg>
+        <constructor-arg name="doj" ref="dojDate"/>
+    </bean>
+    <bean id="dojDate" class="java.time.LocalDate" factory-method="of">
+        <constructor-arg value="2025"/>
+        <constructor-arg value="10"/>
+        <constructor-arg value="15"/>
+    </bean>
+</beans>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+    <!--bean definitions here-->
+<!--This is reference type id-->
+    <bean id="baseCar" class="com.demo.comp.Car" abstract="true">
+        <property name="model" value="swift"/>
+        <property name="company" value="suzuki"/>
+        <property name="fuelType" value="diesel"/>
+        <property name="type" value="hutchback"/>
+        <property name="engineCC" value="12000"/>
+    </bean>
+
+
+    <bean id="car1" class="com.demo.comp.Car"  parent="baseCar">
+        <property name="regNo" value="UPC126372"/>
+        <property name="color" value="red"/>
+        <property name="owner" value="shankar"/>
+        <property name="engineNo" value="911986"/>
+    </bean>
+
+    <bean id="car2" class="com.demo.comp.Car"  parent="baseCar">
+        <property name="regNo" value="UPC126372"/>
+        <property name="color" value="white"/>
+        <property name="owner" value="Dheeraj Singh"/>
+        <property name="engineNo" value="582611"/>
+    </bean>
+
+
+
+
+
+</beans>

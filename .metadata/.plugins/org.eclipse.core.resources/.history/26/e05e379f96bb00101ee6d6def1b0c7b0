@@ -1,0 +1,40 @@
+package com.demo.comp;
+
+import java.util.Date;
+
+// Target class 
+public class WishMessageGenerator {
+
+	// Dependent class
+	private Date date;
+
+	static {
+		System.out.println("WishMessageGeneretor.class is loaded...");
+	}
+
+	public WishMessageGenerator() {
+		System.out.println("WishMessageGenerator object is ceated..");
+	}
+
+   //Setter Injection	
+	public void setDate(Date date) {
+		this.date = date;
+		System.out.println("Setter method is called to perform setter injection..");
+	}
+	
+	// Business logic method ===> using Dependent object in B.L
+	public String generateMessage(String username) {
+		
+		int hours = date.getHours(); // get hour in 24 format;
+		
+		if(hours<12)
+			return "Good Morning :: "+username;
+		if(hours<16)
+			return "Good Afternoon :: " + username;
+  		if(hours<20)
+          return "Good Evening :: " + username;
+  		
+  		return "Not valid Time Period";
+	}
+
+}

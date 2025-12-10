@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- bean definitions here -->
+
+<!--Configuration the dependent component-->
+<!--Current date-->
+    <bean id="ld1" class="java.time.LocalDate" factory-method="now">
+
+    </bean>
+
+    <!--Configuration the dependent component-->
+    <bean id="ld2" class="java.time.LocalDate" factory-method="of">
+
+     <!--primitive date which user enter-->
+        <constructor-arg value="1993"/>
+        <constructor-arg value="1"/>
+        <constructor-arg value="9"/>
+    </bean>
+
+    <!--Configuration the Target component-->
+    <bean id="wmg" class="com.demo.comp.WishMessageGenerator">
+    <!--Construction injection , name = "constructor parameter name", ref ="dependent id name"-->
+        <property name="date" ref="ld2"/>
+        <constructor-arg name="date" ref="ld1"/>
+    </bean>
+
+</beans>
